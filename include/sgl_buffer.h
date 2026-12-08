@@ -45,5 +45,18 @@ bool sglSetBufferData(SGLbuffer *buffer, const void *data, size_t size);
 
 void sglDrawBuffers(SGLbuffer *vbo, SGLbuffer *ibo, uint stride, ...);
 
+typedef struct _SGLvao
+{
+  uint      _id;
+  uint      stride;
+  SGLbuffer *vbo;
+  SGLbuffer *ibo;
+} SGLvao;
+
+SGLvao sglCreateVAO(SGLbuffer *vbo, SGLbuffer *ibo, uint stride, ...);
+void sglDeleteVAO(SGLvao *vao);
+
+void sglDrawVAO(SGLvao *vao);
+
 #endif
 

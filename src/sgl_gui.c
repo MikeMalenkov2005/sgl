@@ -4,8 +4,9 @@
 
 #include <string.h>
 
-static uint program;
+static SGLvao vao;
 static SGLbuffer vbo;
+static uint program;
 static int u_window, u_texture, u_sampler;
 
 static void (*GUI)(void);
@@ -42,11 +43,7 @@ static void __sglFlushGUI(void)
   {
     sglSetBufferData(&vbo,
         vertex_buffer, sizeof(*vertex_buffer) * vertex_count);
-    sglDrawBuffers(&vbo, NULL, 12,
-        sglAttrib(SGL_ATTRIB_TYPE_SHORT, 2, SGL_ATTRIB_MODE_FLOAT),
-        sglAttrib(SGL_ATTRIB_TYPE_UNSIGNED_SHORT, 2, SGL_ATTRIB_MODE_FLOAT),
-        sglAttrib(SGL_ATTRIB_TYPE_UNSIGNED_BYTE, 4, SGL_ATTRIB_MODE_NORMALIZED),
-        0);
+    sglDrawVAO(&vao);
     vertex_count = 0;
   }
 }
@@ -111,7 +108,12 @@ bool __sglInitGUI(void)
     u_texture = sglGetUniformIndex(program, "u_texture");
     u_sampler = sglGetUniformIndex(program, "u_sampler");
     vbo = sglCreateBuffer(SGL_BUFFER_VERTEX);
-    if (!vbo._id)
+    vao = sglCreateVAO(&vbo, NULL, 12,
+        sglAttrib(SGL_ATTRIB_TYPE_SHORT, 2, SGL_ATTRIB_MODE_FLOAT),
+        sglAttrib(SGL_ATTRIB_TYPE_UNSIGNED_SHORT, 2, SGL_ATTRIB_MODE_FLOAT),
+        sglAttrib(SGL_ATTRIB_TYPE_UNSIGNED_BYTE, 4, SGL_ATTRIB_MODE_NORMALIZED),
+        0);
+    if (!vao._id)
     {
       sglDeleteProgram(program);
       program = 0;
@@ -123,6 +125,7 @@ bool __sglInitGUI(void)
 void __sglFreeGUI(void)
 {
   sglSetFont(NULL);
+  sglDeleteVAO(&vao);
   sglDeleteBuffer(&vbo);
   sglDeleteProgram(program);
   DX = DY = SX = SY = 0;
