@@ -107,12 +107,12 @@ SGLvao sglCreateVAO(SGLbuffer *vbo, SGLbuffer *ibo, uint stride, ...)
   uint size, type, attrib, i;
   
   if (!max) glGetIntegerv(GL_MAX_VERTEX_ATTRIBS, &max);
-  if (!vbo || !vbo->_id || !vbo->size || vbo->type != SGL_BUFFER_VERTEX)
+  if (!vbo || !vbo->_id || vbo->type != SGL_BUFFER_VERTEX)
   {
     fprintf(stderr, ERR"Invalid VBO!\n");
     return vao;
   }
-  if (ibo && (!vbo->_id || !ibo->size || vbo->type != SGL_BUFFER_INDEX))
+  if (ibo && (!vbo->_id || vbo->type != SGL_BUFFER_INDEX))
   {
     fprintf(stderr, ERR"Invalid IBO!\n");
     return vao;
@@ -170,7 +170,7 @@ void sglDeleteVAO(SGLvao *vao)
 
 void sglDrawVAO(SGLvao *vao)
 {
-  if (vao && vao->_id)
+  if (vao && vao->_id && vao->vbo->size && (!vao->ibo || vao->ibo->size))
   {
     glBindVertexArray(vao->_id);
     if (vao->ibo)
