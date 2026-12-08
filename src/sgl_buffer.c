@@ -5,7 +5,7 @@
 #include <stdarg.h>
 #include <string.h>
 
-static GLenum lut[2] = { GL_ARRAY_BUFFER, GL_ELEMENT_ARRAY_BUFFER };
+static GLenum lut[3] = { 0, GL_ARRAY_BUFFER, GL_ELEMENT_ARRAY_BUFFER };
 
 SGLbuffer sglCreateBuffer(uint type)
 {
@@ -56,8 +56,8 @@ void sglDrawBuffers(SGLbuffer *vbo, SGLbuffer *ibo, uint stride, ...)
   uint size, type, attrib, i;
   
   if (!max) glGetIntegerv(GL_MAX_VERTEX_ATTRIBS, &max);
-  if (!vbo || !vbo->_id || vbo->type != SGL_BUFFER_VERTEX) return;
-  if (ibo && (!vbo->_id || vbo->type != SGL_BUFFER_INDEX)) return;
+  if (!vbo || !vbo->_id || !vbo->size || vbo->type != SGL_BUFFER_VERTEX) return;
+  if (ibo && (!vbo->_id || !ibo->size || vbo->type != SGL_BUFFER_INDEX)) return;
   
   glBindBuffer(lut[vbo->type], vbo->_id);
   if (ibo) glBindBuffer(lut[ibo->type], ibo->_id);
@@ -79,10 +79,10 @@ void sglDrawBuffers(SGLbuffer *vbo, SGLbuffer *ibo, uint stride, ...)
     offset += lut2[type] * size;
   }
   va_end(ap);
-
+  
   if (ibo) glDrawElements(GL_TRIANGLES, ibo->size / 4, GL_UNSIGNED_INT, NULL);
   else glDrawArrays(GL_TRIANGLES, 0, vbo->size / (stride ? stride : offset));
-
+  
   while (i--) glDisableVertexAttribArray(i);
   if (ibo) glBindBuffer(lut[ibo->type], 0);
   glBindBuffer(lut[vbo->type], 0);
