@@ -11,7 +11,7 @@
 #include "sgl_buttons.h"
 #include "sgl_texture.h"
 #include "sgl_shader.h"
-#include "sgl_mesh.h"
+#include "sgl_buffer.h"
 
 #include "sgl_gui.h"
 #include "sgl_typing.h"

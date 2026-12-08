@@ -1,15 +1,22 @@
-#ifndef SGL_MESH_H
-#define SGL_MESH_H
+#ifndef SGL_BUFFER_H
+#define SGL_BUFFER_H
 
 #include "sgl_types.h"
 
-typedef struct _SGLmesh
+#define SGL_BUFFER_VERTEX 1
+#define SGL_BUFFER_INDEX  2
+
+typedef struct _SGLbuffer
 {
-  uint vao;
-  uint vbo;
-  uint count;
-  uint stride;
-} SGLmesh;
+  uint    _id;
+  uint    type;
+  size_t  size;
+} SGLbuffer;
+
+SGLbuffer sglCreateBuffer(uint type);
+void sglDeleteBuffer(SGLbuffer *buffer);
+
+bool sglSetBufferData(SGLbuffer *buffer, const void *data, size_t size);
 
 #define SGL_ATTRIB_TYPE_NULL            0
 #define SGL_ATTRIB_TYPE_FLOAT           1
@@ -36,12 +43,7 @@ typedef struct _SGLmesh
 #define sglAttrib(type, size, mode)   \
   (((type) << 0) | (((size) - 1) << 3) | ((mode) << 5))
 
-SGLmesh sglCreateMesh(uint stride, ...);
-void sglDeleteMesh(SGLmesh *mesh);
-
-bool sglSetMeshData(SGLmesh *mesh, const void *data, size_t size);
-
-void sglDrawMesh(const SGLmesh *mesh);
+void sglDrawBuffers(SGLbuffer *vbo, SGLbuffer *ibo, uint stride, ...);
 
 #endif
 

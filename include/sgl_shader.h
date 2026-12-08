@@ -4,7 +4,6 @@
 #include "sgl_types.h"
 #include "sgl_linalg.h"
 
-#define SGL_SHADER_NONE 0
 #define SGL_SHADER_VERT 1
 #define SGL_SHADER_FRAG 2
 
